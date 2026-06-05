@@ -149,8 +149,8 @@ a {
 
 .hero-shade {
   background:
-    linear-gradient(90deg, rgba(8, 18, 31, .92), rgba(8, 18, 31, .64) 46%, rgba(8, 18, 31, .16)),
-    linear-gradient(0deg, rgba(8, 18, 31, .54), transparent 52%);
+    linear-gradient(90deg, rgba(6, 13, 23, .84), rgba(6, 13, 23, .48) 44%, rgba(6, 13, 23, .08)),
+    linear-gradient(0deg, rgba(6, 13, 23, .46), transparent 58%);
 }
 
 .hero-inner {
