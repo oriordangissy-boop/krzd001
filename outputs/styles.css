@@ -20,6 +20,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: hidden;
   color: var(--ink);
   background: var(--white);
   font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
@@ -495,43 +496,54 @@ section {
   padding-bottom: 92px;
 }
 
-.contact-form {
+.contact-panel {
   display: grid;
-  gap: 14px;
+  gap: 10px;
   padding: 28px;
   background: var(--navy);
   box-shadow: var(--shadow);
 }
 
-.contact-form label {
-  color: rgba(255, 255, 255, .82);
-  font-size: 14px;
-  font-weight: 700;
+.contact-panel strong,
+.contact-panel address,
+.contact-link {
+  color: var(--white);
 }
 
-input,
-select,
-textarea {
-  width: 100%;
-  margin-top: 7px;
-  padding: 12px 13px;
-  color: var(--ink);
-  background: var(--white);
-  border: 1px solid rgba(255, 255, 255, .42);
-  border-radius: 0;
-  font: inherit;
+.contact-panel strong {
+  margin-bottom: 16px;
+  font-size: 22px;
 }
 
-textarea {
-  min-height: 116px;
-  resize: vertical;
+.contact-label {
+  margin: 8px 0 0 !important;
+  color: var(--gold) !important;
+  font-size: 13px !important;
+  font-weight: 900;
+  text-transform: uppercase;
 }
 
-.contact-form .button {
-  width: 100%;
-  margin-top: 4px;
+.contact-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.contact-panel .button {
   background: var(--gold);
   border-color: var(--gold);
+}
+
+.contact-link {
+  width: fit-content;
+  font-size: 20px;
+  font-weight: 800;
+  border-bottom: 1px solid rgba(255, 255, 255, .45);
+}
+
+.contact-panel address {
+  font-style: normal;
+  line-height: 1.75;
 }
 
 .site-footer {
@@ -551,6 +563,7 @@ textarea {
 @media (max-width: 980px) {
   .site-header {
     grid-template-columns: 1fr auto;
+    gap: 10px;
     padding: 0 22px;
   }
 
@@ -597,8 +610,25 @@ textarea {
 }
 
 @media (max-width: 640px) {
+  .site-header {
+    padding: 0 16px;
+  }
+
   .brand-text {
     display: none;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .brand-code {
+    font-size: 21px;
   }
 
   .nav-cta {
@@ -612,12 +642,23 @@ textarea {
   }
 
   .hero-inner {
-    width: min(100% - 32px, 1180px);
+    width: calc(100% - 32px);
+    max-width: calc(100% - 32px);
     padding-bottom: 58px;
   }
 
+  h1 {
+    max-width: 100%;
+    font-size: clamp(36px, 11vw, 50px);
+    line-height: 1.08;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
   .hero-copy {
+    max-width: 100%;
     font-size: 17px;
+    overflow-wrap: anywhere;
   }
 
   .hero-actions .button {
@@ -647,7 +688,11 @@ textarea {
     min-height: 220px;
   }
 
-  .contact-form {
+  .contact-panel {
     padding: 20px;
+  }
+
+  .contact-actions {
+    grid-template-columns: 1fr;
   }
 }
